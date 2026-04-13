@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tuvanphanmemmkt.com | Tư Vấn Phần Mềm HubSpot</title>
+  <meta
+    name="description"
+    content="Website tư vấn phần mềm HubSpot dành cho doanh nghiệp: tìm hiểu tính năng, triển khai, tích hợp và lựa chọn gói phù hợp."
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    :root {
+      --primary: #3f6ed8;
+      --primary-dark: #2f59b6;
+      --primary-soft: #edf3ff;
+      --accent: #f97316;
+      --accent-soft: #fff1e8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(148, 163, 184, 0.2);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+      --shadow-md: 0 14px 32px rgba(15, 23, 42, 0.1);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== LANDING PAGE ===== */
+    #landingPage {
+      width: 100%;
+      height: 100vh;
+      overflow: auto;
+      background:
+        radial-gradient(circle at top left, rgba(63, 110, 216, 0.12), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.1), transparent 24%),
+        linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+    }
+
+    .landing-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .landing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.28);
+      flex: 0 0 auto;
+    }
+
+    .brand-text h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .brand-text p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .domain-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .landing-main {
+      flex: 1;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 40px 44px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(63, 110, 216, 0.1);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 16px;
+      font-size: 48px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-card p {
+      margin: 0 0 16px;
+      font-size: 18px;
+      line-height: 1.75;
+      color: #334155;
+      max-width: 760px;
+    }
+
+    .feature-list {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #334155;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .feature-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.1);
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: none;
+      border-radius: 14px;
+      padding: 15px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 16px 30px rgba(63, 110, 216, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 36px rgba(63, 110, 216, 0.35);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    .preview-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .preview-topbar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .preview-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .preview-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .preview-body {
+      background: #f8fafc;
+      padding: 22px 20px 24px;
+    }
+
+    .bubble {
+      max-width: 88%;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .bubble.bot {
+      background: white;
+      color: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .bubble.user {
+      background: var(--primary);
+      color: white;
+      margin-left: auto;
+      box-shadow: 0 10px 22px rgba(63, 110, 216, 0.18);
+    }
+
+    .preview-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .preview-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .landing-footer {
+      padding: 0 40px 26px;
+      color: #64748b;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ===== CHAT PAGE ===== */
+    #chatPage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: #edf3fb;
+      overflow: hidden;
+    }
+
+    .chat-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .chat-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-topbar .brand-badge {
+      width: 40px;
+      height: 40px;
+      font-size: 11px;
+    }
+
+    .chat-topbar-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-topbar-title strong {
+      font-size: 16px;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .chat-topbar-title span {
+      font-size: 12px;
+      line-height: 1.2;
+      margin-top: 2px;
+      color: var(--muted);
+    }
+
+    .chat-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-domain {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid var(--border);
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .topbar-btn {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: white;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .topbar-btn:hover {
+      background: #f8fafc;
+    }
+
+    .chat-shell {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    #bp-fullscreen-webchat {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #edf3fb;
+    }
+
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 247, 251, 0.84);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .loading-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-card {
+      width: min(430px, calc(100vw - 32px));
+      padding: 28px 28px 24px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 4px solid rgba(63, 110, 216, 0.16);
+      border-top-color: var(--primary);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-card strong {
+      display: block;
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .loading-card p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .floating-suggestions {
+      position: absolute;
+      left: 50%;
+      bottom: 96px;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100vw - 30px));
+      z-index: 11;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .floating-suggestions.hide {
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px);
+      pointer-events: none;
+    }
+
+    .suggestions-panel {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+      padding: 14px 14px 12px;
+    }
+
+    .suggestions-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .suggestions-header strong {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .suggestions-header span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .suggestions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .suggestion-btn {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: white;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: 0.18s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .suggestion-btn:hover {
+      background: #f8fbff;
+      border-color: rgba(63, 110, 216, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .floating-status {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 32px;
+      z-index: 12;
+      background: rgba(15, 23, 42, 0.88);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      line-height: 1.4;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .floating-status.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-3px);
+    }
+
+    @media (max-width: 1024px) {
+      .landing-main {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card h1 {
+        font-size: 40px;
+      }
+
+      .preview-wrap {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .landing-header {
+        padding: 18px 18px 0;
+      }
+
+      .landing-main {
+        padding: 14px 18px 28px;
+      }
+
+      .hero-card,
+      .preview-card {
+        border-radius: 22px;
+      }
+
+      .hero-card {
+        padding: 26px 20px;
+      }
+
+      .hero-card h1 {
+        font-size: 32px;
+      }
+
+      .hero-card p {
+        font-size: 16px;
+      }
+
+      .landing-footer {
+        padding: 0 18px 22px;
+      }
+
+      .chat-topbar {
+        height: 64px;
+        padding: 0 12px;
+      }
+
+      .chat-shell {
+        top: 64px;
+      }
+
+      .chat-topbar-title strong {
+        font-size: 14px;
+      }
+
+      .chat-topbar-title span {
+        font-size: 11px;
+      }
+
+      .mini-domain {
+        display: none;
+      }
+
+      .topbar-btn {
+        padding: 9px 11px;
+        font-size: 13px;
+      }
+
+      .floating-suggestions {
+        width: calc(100vw - 14px);
+        bottom: 88px;
+      }
+
+      .suggestions-panel {
+        border-radius: 18px;
+        padding: 12px;
+      }
+
+      .suggestions-grid {
+        gap: 8px;
+      }
+
+      .suggestion-btn {
+        font-size: 13px;
+        padding: 10px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== LANDING PAGE ===== -->
+  <section id="landingPage">
+    <div class="landing-shell">
+      <header class="landing-header">
+        <div class="brand">
+          <div class="brand-badge">HS</div>
+          <div class="brand-text">
+            <h2>Tư Vấn Phần Mềm HubSpot</h2>
+            <p>Website tư vấn giải pháp marketing cho doanh nghiệp</p>
+          </div>
+        </div>
+
+        <div class="domain-chip">tuvanphanmemmkt.com</div>
+      </header>
+
+      <main class="landing-main">
+        <div class="hero-card">
+          <div class="eyebrow">Giải pháp tư vấn nhanh bằng AI</div>
+          <h1>Tư vấn HubSpot bài bản, rõ ràng và phù hợp với doanh nghiệp</h1>
+          <p>
+            Website này hỗ trợ doanh nghiệp tìm hiểu về HubSpot Marketing Hub, các phân hệ liên quan,
+            khả năng triển khai, tích hợp với website và định hướng lựa chọn gói phù hợp theo nhu cầu sử dụng.
+          </p>
+          <p>
+            Bạn có thể bắt đầu với các câu hỏi phổ biến hoặc trò chuyện trực tiếp với chatbot để nhận tư vấn chi tiết hơn.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-dot"></span>
+              <span>Giải thích tính năng CRM, Marketing Hub, Sales Hub, Service Hub và các phân hệ liên quan</span>
+            </li>
+            <li>
+              <span class="feature-dot"></span>
+              <span>Tư vấn lựa chọn gói dịch vụ theo quy mô doanh nghiệp, nhu cầu vận hành và mức độ tự động hóa</span>
+            </li>
+            <li>
+              <span class="feature-dot"></span>
+              <span>Định hướng triển khai, tích hợp website, workflow, quản lý lead và marketing automation</span>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <button class="btn-primary" id="goToConsultingBtn">Tư vấn ngay</button>
+            <button class="btn-secondary" id="scrollPreviewBtn">Xem giao diện mẫu</button>
+          </div>
+        </div>
+
+        <div class="preview-wrap" id="previewSection">
+          <div class="preview-card">
+            <div class="preview-topbar">
+              <div class="preview-avatar">HS</div>
+              <div class="preview-title">Tư Vấn Phần Mềm HubSpot</div>
+            </div>
+
+            <div class="preview-body">
+              <div class="bubble bot">
+                Xin chào! Tôi có thể hỗ trợ bạn tìm hiểu về tính năng, chi phí, triển khai hoặc tích hợp HubSpot.
+              </div>
+
+              <div class="bubble user">
+                Doanh nghiệp vừa nên bắt đầu từ gói nào?
+              </div>
+
+              <div class="bubble bot">
+                Tôi có thể định hướng cho bạn theo quy mô team, nhu cầu automation và mức độ tích hợp hiện tại.
+              </div>
+
+              <div class="preview-chips">
+                <div class="preview-chip">HubSpot có những phân hệ nào?</div>
+                <div class="preview-chip">Có cần đội IT để triển khai không?</div>
+                <div class="preview-chip">HubSpot khác Salesforce ở đâu?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div class="landing-footer">
+        © 2026 tuvanphanmemmkt.com · Giao diện tư vấn chatbot dành cho doanh nghiệp
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAT PAGE ===== -->
+  <section id="chatPage" class="hidden">
+    <div class="chat-topbar">
+      <div class="chat-topbar-left">
+        <div class="brand-badge">HS</div>
+        <div class="chat-topbar-title">
+          <strong>Tư Vấn Phần Mềm HubSpot</strong>
+          <span>Chatbot tư vấn cho doanh nghiệp</span>
+        </div>
+      </div>
+
+      <div class="chat-topbar-actions">
+        <div class="mini-domain">tuvanphanmemmkt.com</div>
+        <button class="topbar-btn" id="backHomeBtn">Trang giới thiệu</button>
+      </div>
+    </div>
+
+    <div class="chat-shell">
+      <div id="bp-fullscreen-webchat"></div>
+
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <strong>Đang khởi tạo chatbot</strong>
+          <p>Hệ thống đang tải giao diện tư vấn và chuẩn bị kết nối chatbot. Vui lòng chờ trong giây lát.</p>
+        </div>
+      </div>
+
+      <div class="floating-suggestions" id="suggestionsBox">
+        <div class="suggestions-panel">
+          <div class="suggestions-header">
+            <strong>Câu hỏi gợi ý</strong>
+            <span>Bấm một câu để gửi vào chatbot</span>
+          </div>
+
+          <div class="suggestions-grid">
+            <button class="suggestion-btn" data-message="HubSpot có những phân hệ nào?">
+              HubSpot có những phân hệ nào?
+            </button>
+            <button class="suggestion-btn" data-message="Gói nào phù hợp với doanh nghiệp vừa?">
+              Gói nào phù hợp với doanh nghiệp vừa?
+            </button>
+            <button class="suggestion-btn" data-message="Có cần đội IT để triển khai không?">
+              Có cần đội IT để triển khai không?
+            </button>
+            <button class="suggestion-btn" data-message="HubSpot khác Salesforce ở đâu?">
+              HubSpot khác Salesforce ở đâu?
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-status" id="floatingStatus"></div>
+    </div>
+  </section>
+
+  <!-- ===== BOTPRESS ===== -->
+  <!-- Botpress Webchat -->
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/04/01/17/20260401172007-W5HM0U3U.js" defer></script>
+    
+  <script>
+    window.botpressAutoGreetingSent = false;
+
+    function safeBotpressOpen() {
+      if (window.botpress && typeof window.botpress.open === "function") {
+        try {
+          window.botpress.open();
+        } catch (e) {
+          console.error("Không thể mở Botpress:", e);
+        }
+      }
+    }
+
+    async function safeBotpressSendGreeting() {
+      if (window.botpressAutoGreetingSent) return;
+      if (!window.botpress || typeof window.botpress.sendMessage !== "function") return;
+
+      window.botpressAutoGreetingSent = true;
+
+      try {
+        await window.botpress.sendMessage("Hi");
+      } catch (e) {
+        console.error("Không thể gửi tin nhắn khởi tạo:", e);
+        window.botpressAutoGreetingSent = false;
+      }
+    }
+
+    function initBotpressAutoOpen() {
+      if (!window.botpress || typeof window.botpress.on !== "function") return false;
+
+      if (window.botpressAutoOpenBound) return true;
+      window.botpressAutoOpenBound = true;
+
+      window.botpress.on("webchat:initialized", () => {
+        setTimeout(() => {
+          safeBotpressOpen();
+        }, 500);
+      });
+
+      window.botpress.on("webchat:ready", async () => {
+        safeBotpressOpen();
+        setTimeout(async () => {
+          await safeBotpressSendGreeting();
+        }, 700);
+      });
+
+      window.botpress.on("error", (error) => {
+        console.error("Botpress global error:", error);
+      });
+
+      return true;
+    }
+
+    const botpressInitPoll = setInterval(() => {
+      if (initBotpressAutoOpen()) {
+        clearInterval(botpressInitPoll);
+      }
+    }, 200);
+  </script>
+
+  <script>
+    (function () {
+      const landingPage = document.getElementById("landingPage");
+      const chatPage = document.getElementById("chatPage");
+      const goToConsultingBtn = document.getElementById("goToConsultingBtn");
+      const backHomeBtn = document.getElementById("backHomeBtn");
+      const scrollPreviewBtn = document.getElementById("scrollPreviewBtn");
+      const previewSection = document.getElementById("previewSection");
+
+      const suggestionsBox = document.getElementById("suggestionsBox");
+      const loadingOverlay = document.getElementById("loadingOverlay");
+      const floatingStatus = document.getElementById("floatingStatus");
+      const suggestionButtons = document.querySelectorAll(".suggestion-btn");
+      const webchatContainer = document.getElementById("bp-fullscreen-webchat");
+
+      let botpressInitialized = false;
+      let botpressReady = false;
+      let pendingMessage = null;
+      let setupDone = false;
+      let iframeObserverStarted = false;
+      let suggestionsDisabled = false;
+
+      function showStatus(text, duration = 2200) {
+        floatingStatus.textContent = text;
+        floatingStatus.classList.add("show");
+
+        clearTimeout(showStatus._timer);
+        showStatus._timer = setTimeout(() => {
+          floatingStatus.classList.remove("show");
+        }, duration);
+      }
+
+      function openChatPage() {
+        landingPage.classList.add("hidden");
+        chatPage.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        tryOpenBotpress();
+      }
+
+      function goHomePage() {
+        chatPage.classList.add("hidden");
+        landingPage.classList.remove("hidden");
+        document.body.style.overflow = "auto";
+      }
+
+      function disableSuggestionsForever() {
+        if (suggestionsDisabled) return;
+        suggestionsDisabled = true;
+        suggestionsBox.classList.add("hide");
+        suggestionsBox.style.display = "none";
+      }
+
+      function hideLoading() {
+        loadingOverlay.classList.add("hide");
+      }
+
+      function tryOpenBotpress() {
+        if (typeof safeBotpressOpen === "function") {
+          safeBotpressOpen();
+          return;
+        }
+
+        if (window.botpress && typeof window.botpress.open === "function") {
+          try {
+            window.botpress.open();
+          } catch (e) {
+            console.error("Không thể mở Botpress:", e);
+          }
+        }
+      }
+
+      async function sendMessageToBotpress(text) {
+        if (!text) return;
+
+        pendingMessage = text;
+        disableSuggestionsForever();
+        tryOpenBotpress();
+
+        if (!botpressInitialized) {
+          showStatus("Đang mở chatbot...");
+          return;
+        }
+
+        if (!botpressReady) {
+          showStatus("Chatbot đang tải, vui lòng chờ...");
+          return;
+        }
+
+        if (window.botpress && typeof window.botpress.sendMessage === "function") {
+          try {
+            await window.botpress.sendMessage(text);
+            pendingMessage = null;
+            showStatus("Đã gửi câu hỏi");
+          } catch (err) {
+            console.error("Lỗi gửi tin nhắn:", err);
+            showStatus("Chưa gửi được, hãy thử lại");
+          }
+        }
+      }
+
+      async function flushPendingMessage() {
+        if (!pendingMessage) return;
+        if (!window.botpress || typeof window.botpress.sendMessage !== "function") return;
+        if (!botpressReady) return;
+
+        const text = pendingMessage;
+        pendingMessage = null;
+
+        try {
+          await window.botpress.sendMessage(text);
+          showStatus("Đã gửi câu hỏi");
+        } catch (err) {
+          console.error("Lỗi gửi pending message:", err);
+          showStatus("Chưa gửi được, hãy thử lại");
+        }
+      }
+
+      function bindIframeInteraction() {
+        const iframe = webchatContainer.querySelector("iframe");
+        if (!iframe) return;
+
+        iframe.addEventListener("mouseenter", disableSuggestionsForever);
+        iframe.addEventListener("mousedown", disableSuggestionsForever);
+        iframe.addEventListener("pointerdown", disableSuggestionsForever);
+        iframe.addEventListener("touchstart", disableSuggestionsForever, { passive: true });
+        iframe.addEventListener("focus", disableSuggestionsForever);
+
+        window.addEventListener("blur", () => {
+          if (!chatPage.classList.contains("hidden")) {
+            disableSuggestionsForever();
+          }
+        });
+      }
+
+      function observeWebchatIframe() {
+        if (iframeObserverStarted) return;
+        iframeObserverStarted = true;
+
+        const observer = new MutationObserver(() => {
+          bindIframeInteraction();
+        });
+
+        observer.observe(webchatContainer, {
+          childList: true,
+          subtree: true
+        });
+
+        bindIframeInteraction();
+      }
+
+      function setupBotpressEvents() {
+        if (setupDone) return true;
+        if (!window.botpress || typeof window.botpress.on !== "function") return false;
+
+        setupDone = true;
+
+        window.botpress.on("webchat:initialized", () => {
+          botpressInitialized = true;
+          tryOpenBotpress();
+          observeWebchatIframe();
+        });
+
+        window.botpress.on("webchat:ready", async () => {
+          botpressReady = true;
+          hideLoading();
+          observeWebchatIframe();
+          await flushPendingMessage();
+        });
+
+        window.botpress.on("error", (error) => {
+          console.error("Botpress error:", error);
+          showStatus("Chatbot đang gặp sự cố");
+        });
+
+        return true;
+      }
+
+      const botpressPoll = setInterval(() => {
+        if (setupBotpressEvents()) {
+          clearInterval(botpressPoll);
+        }
+      }, 200);
+
+      goToConsultingBtn.addEventListener("click", openChatPage);
+      backHomeBtn.addEventListener("click", goHomePage);
+
+      scrollPreviewBtn.addEventListener("click", () => {
+        previewSection.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      });
+
+      suggestionButtons.forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          disableSuggestionsForever();
+          const text = btn.getAttribute("data-message");
+          await sendMessageToBotpress(text);
+        });
+      });
+
+      chatPage.addEventListener(
+        "click",
+        (e) => {
+          const clickedInsideSuggestions = suggestionsBox.contains(e.target);
+          if (!clickedInsideSuggestions) {
+            disableSuggestionsForever();
+          }
+        },
+        true
+      );
+
+      document.addEventListener("keydown", () => {
+        if (!chatPage.classList.contains("hidden")) {
+          disableSuggestionsForever();
+        }
+      });
+
+      window.sendSuggestedMessage = sendMessageToBotpress;
+    })();
+  </script>
+</body>
+</html>
